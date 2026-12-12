@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rideau Canal Skateway — Real-Time Safety Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Load Chart.js directly via CDN (no bundler or build step required) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div class="header-title-group">
+          <p class="eyebrow">Ottawa Ice Monitoring Network</p>
+          <h1>Rideau Canal Skateway — Real-Time Safety Monitor</h1>
+          <p class="subtitle">
+            Live 5-minute sensor aggregations streamed from Azure IoT Hub via
+            Stream Analytics &amp; Cosmos DB
+          </p>
+        </div>
+
+        <div class="header-status-panel">
+          <div class="overall-status-box">
+            <span class="overall-label">Overall System Status</span>
+            <span
+              id="overall-status-badge"
+              class="status-badge status-unknown"
+              aria-live="polite"
+            >
+              Loading...
+            </span>
+          </div>
+
+          <div class="refresh-controls">
+            <span id="last-updated" class="last-updated">
+              Last updated: --
+            </span>
+            <button id="refresh-btn" class="refresh-btn" type="button">
+              Refresh Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Shown only when an API request fails -->
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <!-- Latest telemetry cards for Dow's Lake, Fifth Avenue, and NAC -->
+      <section aria-labelledby="stations-heading">
+        <div class="section-header">
+          <h2 id="stations-heading">Current Station Conditions</h2>
+          <span class="auto-refresh-note">Auto-refreshes every 30 seconds</span>
+        </div>
+
+        <div id="cards-grid" class="cards-grid">
+          <article class="station-card loading-card">
+            <p>Loading station readings...</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Multi-line historical trend charts (latest 12 five-minute windows) -->
+      <section class="charts-section" aria-labelledby="trends-heading">
+        <div class="section-header">
+          <h2 id="trends-heading">1-Hour Historical Trends (Latest 12 Windows)</h2>
+          <span class="auto-refresh-note">Times shown in Ottawa local time</span>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <h3>Average Ice Thickness (cm)</h3>
+            <p class="chart-subtitle">
+              Comparing 5-minute rolling averages across all 3 stations
+            </p>
+            <div class="chart-container">
+              <canvas id="ice-chart" aria-label="Average Ice Thickness Chart"></canvas>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <h3>Average Surface Temperature (°C)</h3>
+            <p class="chart-subtitle">
+              Ice surface thermal trend across all 3 stations
+            </p>
+            <div class="chart-container">
+              <canvas id="temp-chart" aria-label="Average Surface Temperature Chart"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Rideau Canal Skateway IoT Dashboard &bull; Powered by Azure IoT Hub,
+          Azure Stream Analytics &amp; Azure Cosmos DB
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
